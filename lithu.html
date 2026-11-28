@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LITHU YT TOP UP</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#070710;color:white;
+ font-family:Poppins,sans-serif;overflow-x:hidden;
+}
+:root{--red:#ff244c;--blue:#00d9ff;--purple:#9b45ff}
+#loader{
+ position:fixed;inset:0;background:#070710;z-index:9999;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;transition:.7s;
+}
+#loader h1{font-family:Orbitron;color:var(--blue);font-size:25px}
+.loaderbar{width:180px;height:4px;background:#25253a;margin-top:20px;border-radius:10px;overflow:hidden}
+.loaderbar:after{content:"";display:block;width:100%;height:100%;background:var(--red);animation:load 1.4s}
+@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+
+nav{
+ position:sticky;top:0;z-index:100;
+ display:flex;justify-content:space-between;align-items:center;
+ padding:17px 7%;background:#080812ed;
+ border-bottom:1px solid #24243e;backdrop-filter:blur(15px);
+}
+.logo{font-family:Orbitron;font-weight:900;color:var(--blue);font-size:19px;text-shadow:0 0 15px var(--blue)}
+nav a{color:white;text-decoration:none;margin-left:20px;font-size:13px}
+nav a:hover{color:var(--blue)}
+.menu{display:none;color:white;background:none;border:0;font-size:25px}
+
+.hero{
+ min-height:590px;display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:80px 20px;position:relative;overflow:hidden;
+ background:radial-gradient(ellipse at center,#251044 0%,#101020 45%,#070710 80%);
+}
+.hero:before,.hero:after{
+ content:"";position:absolute;width:320px;height:320px;border:1px solid #8b43ff44;
+ transform:rotate(45deg);animation:rotate 15s linear infinite;
+}
+.hero:after{width:430px;height:430px;border-color:#00d9ff22;animation-direction:reverse}
+@keyframes rotate{to{transform:rotate(405deg)}}
+.hero-content{position:relative;z-index:2}
+.tag{color:var(--blue);letter-spacing:4px;font-size:12px;font-weight:bold}
+.hero h1{
+ font-family:Orbitron;font-size:clamp(30px,6vw,65px);
+ margin:25px 0;background:linear-gradient(90deg,#fff,var(--blue),var(--purple),var(--red));
+ background-clip:text;-webkit-background-clip:text;color:transparent;
+}
+.hero p{color:#c7c5df;letter-spacing:2px;font-size:13px}
+.diamond{font-size:75px;display:block;margin:22px;filter:drop-shadow(0 0 25px #00d9ff);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-20px) rotate(10deg)}}
+
+.btn{
+ display:inline-block;margin-top:30px;padding:14px 35px;
+ background:linear-gradient(100deg,var(--red),#9b32ff);
+ border:0;border-radius:7px;color:white;font-weight:800;
+ text-decoration:none;cursor:pointer;box-shadow:0 0 25px #ff244c66;
+ transition:.3s;
+}
+.btn:hover{transform:translateY(-5px);box-shadow:0 0 35px #ff244c}
+section{padding:75px 7%}
+.heading{text-align:center;margin-bottom:40px}
+.heading h2{font-family:Orbitron;font-size:clamp(22px,4vw,32px)}
+.heading p{color:#999;margin-top:10px;font-size:13px}
+.heading span{color:var(--blue)}
+
+.packages{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;
+}
+.card{
+ background:linear-gradient(145deg,#17172a,#0c0c18);
+ border:1px solid #30304c;border-radius:15px;padding:28px 15px;
+ text-align:center;transition:.35s;position:relative;overflow:hidden;
+}
+.card:before{
+ content:"";position:absolute;top:-100%;left:-50%;width:200%;height:200%;
+ background:linear-gradient(transparent,#00d9ff0c,transparent);
+ transform:rotate(35deg);transition:.6s;
+}
+.card:hover:before{top:100%}
+.card:hover{transform:translateY(-10px);border-color:var(--blue);box-shadow:0 0 25px #00d9ff30}
+.gem{font-size:45px;filter:drop-shadow(0 0 12px #00d9ff)}
+.card h3{font-family:Orbitron;margin:15px 0;font-size:19px}
+.price{color:var(--blue);font-size:21px;font-weight:800}
+.card button{margin-top:18px;width:100%;padding:12px;border-radius:6px;border:0;background:linear-gradient(90deg,#ff244c,#8736ff);color:white;font-weight:bold;cursor:pointer}
+
+.order-box{
+ max-width:650px;margin:auto;padding:30px;
+ background:#121222;border:1px solid #393953;border-radius:15px;
+ box-shadow:0 0 35px #9b45ff18;
+}
+label{display:block;margin:15px 0 7px;font-size:13px;color:#ccc}
+input,select{
+ width:100%;padding:14px;border-radius:7px;
+ background:#080812;border:1px solid #36364e;color:white;outline:none;
+ font-family:inherit;
+}
+input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 10px #00d9ff33}
+.order-box .btn{width:100%;font-size:15px}
+.note{color:#999;font-size:11px;margin-top:15px;line-height:1.7}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.review{background:#151525;border:1px solid #292943;padding:22px;border-radius:12px}
+.stars{color:#ffcc32;margin-bottom:10px}
+.review p{color:#bbb;font-size:13px}
+
+footer{text-align:center;background:#080812;padding:35px 15px;border-top:1px solid #25253c}
+footer h2{font-family:Orbitron;color:var(--blue)}
+footer p{color:#999;font-size:12px;margin-top:10px}
+.social{margin-top:20px}
+.social a{color:var(--blue);text-decoration:none;margin:10px;font-size:13px}
+
+#particles{position:fixed;inset:0;pointer-events:none;z-index:-1}
+@media(max-width:650px){
+ nav{padding:15px 5%}
+ .menu{display:block}
+ .navlinks{display:none;position:absolute;top:60px;left:0;width:100%;background:#090914;padding:20px}
+ .navlinks.open{display:flex;flex-direction:column}
+ .navlinks a{margin:12px}
+ section{padding:55px 5%}
+ .order-box{padding:20px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+ <h1>LITHU YT</h1>
+ <p style="color:#aaa;margin-top:10px">LOADING GAMING STORE...</p>
+ <div class="loaderbar"></div>
+</div>
+
+<nav>
+ <div class="logo">LITHU YT</div>
+ <button class="menu" onclick="toggleMenu()">☰</button>
+ <div class="navlinks" id="navlinks">
+  <a href="#home">HOME</a>
+  <a href="#packages">PACKAGES</a>
+  <a href="#order">TOP UP</a>
+  <a href="#reviews">REVIEWS</a>
+ </div>
+</nav>
+
+<div id="particles"></div>
+
+<header class="hero" id="home">
+ <div class="hero-content">
+  <div class="tag">WELCOME TO THE GAMING WORLD</div>
+  <h1>LITHU YT<br>TOP UP</h1>
+  <p>FAST • SAFE • INSTANT DIAMOND TOP UP</p>
+  <span class="diamond">💎</span>
+  <a href="#packages" class="btn">BUY DIAMONDS NOW ⚡</a>
+ </div>
+</header>
+
+<section id="packages">
+ <div class="heading">
+  <h2>DIAMOND <span>PACKAGES</span></h2>
+  <p>Choose your favorite Free Fire diamond package</p>
+ </div>
+ <div class="packages" id="packageList"></div>
+</section>
+
+<section id="order">
+ <div class="heading">
+  <h2>PLACE YOUR <span>ORDER</span></h2>
+  <p>Enter your details to order diamonds</p>
+ </div>
+
+ <form class="order-box" id="orderForm">
+  <label>Your Name</label>
+  <input id="customer" type="text" placeholder="Enter your name" required>
+
+  <label>Free Fire Player UID</label>
+  <input id="uid" type="text" inputmode="numeric" placeholder="Enter your FF UID" required pattern="[0-9]{5,15}">
+
+  <label>WhatsApp Number</label>
+  <input id="phone" type="tel" placeholder="07XXXXXXXX" required>
+
+  <label>Select Diamond Package</label>
+  <select id="package" required>
+   <option value="">Choose package</option>
+  </select>
+
+  <label>Payment Method</label>
+  <select id="payment" required>
+   <option value="">Choose payment method</option>
+   <option>Bank Transfer</option>
+   <option>Genie</option>
+   <option>FriMi</option>
+  </select>
+
+  <button type="submit" class="btn">CONFIRM ORDER 🚀</button>
+  <p class="note">Your order details will be sent to our WhatsApp. Payment is not automatically verified. Wait for confirmation from the store before assuming your order is complete.</p>
+ </form>
+</section>
+
+<section id="reviews">
+ <div class="heading">
+  <h2>CUSTOMER <span>REVIEWS</span></h2>
+  <p>Our gaming community</p>
+ </div>
+ <div class="reviews">
+  <div class="review"><div class="stars">★★★★★</div><p>Fast service and nice support!</p><b>- Customer</b></div>
+  <div class="review"><div class="stars">★★★★★</div><p>Easy ordering experience.</p><b>- Customer</b></div>
+  <div class="review"><div class="stars">★★★★★</div><p>Great gaming top-up store!</p><b>- Customer</b></div>
+ </div>
+</section>
+
+<footer>
+ <h2>LITHU YT TOP UP</h2>
+ <p>YOUR TRUSTED FREE FIRE DIAMOND STORE</p>
+ <div class="social">
+  <a href="#" target="_blank">WhatsApp</a>
+  <a href="#" target="_blank">YouTube</a>
+  <a href="#" target="_blank">Facebook</a>
+  <a href="#" target="_blank">TikTok</a>
+ </div>
+ <p>© 2026 LITHU YT TOP UP. All Rights Reserved.</p>
+ <p>Independent top-up store. Not affiliated with Garena.</p>
+</footer>
+
+<script>
+// CHANGE THESE SETTINGS BEFORE PUBLISHING
+const WHATSAPP_NUMBER = "947XXXXXXXX"; // Your WhatsApp number, with country code
+
+// Add your actual prices in LKR
+const packages = [
+ {diamonds:100,price:0},
+ {diamonds:310,price:0},
+ {diamonds:520,price:0},
+ {diamonds:1060,price:0},
+ {diamonds:2180,price:0},
+ {diamonds:5600,price:0}
+];
+
+const list=document.getElementById("packageList");
+const select=document.getElementById("package");
+
+packages.forEach(p=>{
+ const priceText=p.price>0?"Rs. "+p.price.toLocaleString():"Price to be confirmed";
+ list.innerHTML+=`
+ <div class="card">
+  <div class="gem">💎</div>
+  <h3>${p.diamonds} DIAMONDS</h3>
+  <div class="price">${priceText}</div>
+  <button onclick="choosePackage(${p.diamonds})">BUY NOW ⚡</button>
+ </div>`;
+ select.innerHTML+=`<option value="${p.diamonds}">${p.diamonds} Diamonds - ${priceText}</option>`;
+});
+
+function choosePackage(amount){
+ select.value=String(amount);
+ document.getElementById("order").scrollIntoView({behavior:"smooth"});
+}
+
+function toggleMenu(){
+ document.getElementById("navlinks").classList.toggle("open");
+}
+
+document.querySelectorAll(".navlinks a").forEach(a=>{
+ a.addEventListener("click",()=>{
+  document.getElementById("navlinks").classList.remove("open");
+ });
+});
+
+document.getElementById("orderForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const name=document.getElementById("customer").value.trim();
+ const uid=document.getElementById("uid").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const pack=select.value;
+ const payment=document.getElementById("payment").value;
+
+ if(!name||!uid||!phone||!pack||!payment){
+  alert("Please fill all details!");
+  return;
+ }
+
+ if(WHATSAPP_NUMBER.includes("X")){
+  alert("Store owner: Please set your WhatsApp number in the code first.");
+  return;
+ }
+
+ const selected=packages.find(p=>p.diamonds===Number(pack));
+ const price=selected.price>0?"Rs. "+selected.price:"To be confirmed";
+
+ const message=
+ `🔥 LITHU YT TOP UP ORDER 🔥%0A%0A`+
+ `👤 Name: ${encodeURIComponent(name)}%0A`+
+ `🎮 FF UID: ${encodeURIComponent(uid)}%0A`+
+ `📱 Phone: ${encodeURIComponent(phone)}%0A`+
+ `💎 Package: ${pack} Diamonds%0A`+
+ `💰 Price: ${encodeURIComponent(price)}%0A`+
+ `💳 Payment: ${encodeURIComponent(payment)}%0A%0A`+
+ `Please confirm my order.`;
+
+ window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`,"_blank");
+});
+
+window.addEventListener("load",()=>{
+ setTimeout(()=>{
+  document.getElementById("loader").style.opacity="0";
+  setTimeout(()=>document.getElementById("loader").style.display="none",700);
+ },1400);
+});
+
+// Floating background particles
+const particleArea=document.getElementById("particles");
+for(let i=0;i<35;i++){
+ const p=document.createElement("span");
+ p.textContent="✦";
+ p.style.cssText=`
+ position:absolute;
+ left:${Math.random()*100}%;
+ top:${Math.random()*100}%;
+ color:${i%2?"#00d9ff":"#a34aff"};
+ opacity:.35;
+ font-size:${8+Math.random()*12}px;
+ animation:float ${3+Math.random()*5}s ease-in-out infinite;
+ `;
+ particleArea.appendChild(p);
+}
+</script>
+</body>
+</html>
